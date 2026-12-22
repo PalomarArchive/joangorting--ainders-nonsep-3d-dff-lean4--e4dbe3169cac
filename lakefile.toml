@@ -1,0 +1,28 @@
+name = "nonsep_3d_dff"
+version = "0.1.0"
+description = "Machine-checked Lean 4.36.0 formalization of non-separable 3D Dual Feasible Functions strictly separated on benchmark witnesses from all separable 1D-product and voxel-measure DFFs"
+license = "Apache-2.0"
+keywords = ["math", "bin-packing", "dual-feasible-functions", "3d-bpp", "combinatorial-optimization"]
+defaultTargets = ["NonSep3DDFF", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "NonSep3DDFF"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

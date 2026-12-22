@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NonSep3DDFF.dk7_hierarchy_inclusions",
+    "NonSep3DDFF.dk7_transfer_strict_threshold",
+    "NonSep3DDFF.dk7_tier1_strict_sep_face",
+    "NonSep3DDFF.dk7_tier1_strict_sep_face24",
+    "NonSep3DDFF.dk7_general_lifting_operator_valid",
+    "NonSep3DDFF.dk7_symmetric_lifting_operator_s3",
+    "NonSep3DDFF.dk7_tier2_strict_sep_Istar",
+    "NonSep3DDFF.dk7_tier2_strict_gap_11_8_Istar712"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

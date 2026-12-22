@@ -1,0 +1,343 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "A Machine-Checked Three-Tier Hierarchy of Non-Separable 3D Geometric Dual Feasible Functions"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg proving both inclusions and instance-wise strict separations of a
+    three-tier hierarchy of real-valued 3D geometric Dual Feasible Functions
+    (3D-DFFs) over [0,1]^3, conv(Sep_1D) ⊊ Meas_3D ⊊ DFF_3D, valid for both
+    fixed-orientation and 90-degree-rotatable 3D Orthogonal Bin Packing
+    (3D-OBP). Specifically, the formalization proves eight theorems in
+    namespace NonSep3DDFF: (1) dk7_hierarchy_inclusions: via an explicit 1D
+    greedy interval-peeling theorem applied coordinate-wise
+    (CubeMeasure.ofProdDFF), every finite convex combination of guarded
+    separable 1D-product DFFs is CubeMeasure-induced, every
+    CubeMeasure-induced function is a valid 3D-DFF, and every Borel
+    sub-probability measure mu on R^3 with mu(R^3) <= 1 induces a CubeMeasure;
+    (2) dk7_transfer_strict_threshold: a superadditive continuous-to-discrete
+    rounding transfer theorem instantiated with phiStrict M w = max(0, ceil(M*w) - 1)
+    from [0,1]^3 to {0, ..., M-1}^3; (3) dk7_tier1_strict_sep_face and
+    (4) dk7_tier1_strict_sep_face24: S_3-symmetric discrete point-measure
+    witnesses F_face (6-point octahedron measure O6, ratio 9/8 on I_face and
+    integer bin gap 5 vs. 4 on 27-item I_face_27) and F_face24 (24-point
+    measure O24, ratio 32/27 on I_24), where PointMeasure requires nonnegative
+    weights summing to <= 1; (5) dk7_general_lifting_operator_valid and
+    (6) dk7_symmetric_lifting_operator_s3: validity of the general real-valued
+    asymmetric lifting operator PhiGuarded s1 s2 s3 u1 u2 u3 for arbitrary
+    thresholds s_k in (0, 1/2] and arbitrary 1D DFFs u1, u2, u3 (without
+    monotonicity assumptions), plus unconditional S_3-symmetry when
+    s1 = s2 = s3 and u1 = u2 = u3; and (7) dk7_tier2_strict_sep_Istar and
+    (8) dk7_tier2_strict_gap_11_8_Istar712: strict Tier-3 separation of the
+    canonical S_3-symmetric instantiation Fstar = PhiGuarded (1/3) (1/3) (1/3)
+    uThird uThird uThird achieving 5/2 vs. <= 2 (ratio 5/4, OPT = 3 matched by
+    an explicit 3-bin packing) on 5-item Istar and 33/2 vs. <= 12 (exact ratio
+    11/8, OPT = 17 matched by an explicit 17-bin packing) on 33-item Istar712
+    against all conv(Sep_1D), all CubeMeasure-induced DFFs, and all Borel
+    sub-probability measures mu on R^3 with mu(R^3) <= 1, proved via an
+    explicit 14-box fractional packing certificate. Zero sorry in Solution,
+    zero native_decide/Float/axiom/unsafe/partial/extern, and standard axioms
+    [propext, Classical.choice, Quot.sound] only.
+  authors:
+    - "Anders Houlberg"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "math.OC"
+    - "math.CO"
+    - "cs.LO"
+  msc2020:
+    - "90C27"
+    - "52C17"
+    - "68V15"
+
+sources:
+  - title: "A Machine-Checked Three-Tier Hierarchy of Non-Separable 3D Geometric Dual Feasible Functions"
+    authors:
+      - "Anders Houlberg"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original formalization and companion manuscript by Anders Houlberg
+      (ORCID 0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab,
+      Copenhagen) introducing the three-tier geometric 3D-DFF hierarchy
+      conv(Sep_1D) ⊊ Meas_3D ⊊ DFF_3D, S_3-symmetric discrete-measure DFFs
+      F_face and F_face24, the general real-valued asymmetric non-voxel
+      lifting operator PhiGuarded, and strict Tier-3 separation witnesses
+      Istar (5/4) and Istar712 (11/8).
+  - title: "The three-dimensional bin packing problem"
+    authors:
+      - "Silvano Martello"
+      - "David Pisinger"
+      - "Daniele Vigo"
+    id: "https://doi.org/10.1287/opre.48.2.256.12386"
+    type: "paper"
+    location: "Operations Research, 48(2):256-267, 2000"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational 3D orthogonal bin packing exact solver, lower bounds, and benchmark classes."
+  - title: "A general framework for bounds for higher-dimensional orthogonal packing problems"
+    authors:
+      - "Sándor P. Fekete"
+      - "Jörg Schepers"
+    id: "https://doi.org/10.1007/s001860400376"
+    type: "paper"
+    location: "Mathematical Methods of Operations Research, 60(2):311-329, 2004"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Separable multidimensional DFF framework for orthogonal packing."
+  - title: "New lower bounds for the three-dimensional finite bin packing problem"
+    authors:
+      - "Marco A. Boschetti"
+    id: "https://doi.org/10.1016/j.dam.2003.06.004"
+    type: "paper"
+    location: "Discrete Applied Mathematics, 140(1-3):241-258, 2004"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Lower bounds for 3D finite bin packing."
+  - title: "Bidimensional packing by bilinear programming"
+    authors:
+      - "Alberto Caprara"
+      - "Michele Monaci"
+    id: "https://doi.org/10.1007/s10107-007-0184-7"
+    type: "paper"
+    location: "Mathematical Programming, 118(1):75-108, 2009"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Bilinear optimization over separable 1D-product DFFs."
+  - title: "A survey of dual-feasible and superadditive functions"
+    authors:
+      - "François Clautiaux"
+      - "Cláudio Alves"
+      - "José Valério de Carvalho"
+    id: "https://doi.org/10.1007/s10479-008-0453-8"
+    type: "paper"
+    location: "Annals of Operations Research, 179(1):317-342, 2010"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Survey of 1D and multidimensional dual-feasible and superadditive functions."
+  - title: "Dual-Feasible Functions for Integer Programming and Combinatorial Optimization: Basics, Extensions and Applications"
+    authors:
+      - "Cláudio Alves"
+      - "François Clautiaux"
+      - "José Valério de Carvalho"
+      - "Jürgen Rietz"
+    id: "https://doi.org/10.1007/978-3-319-27604-5"
+    type: "book"
+    location: "Springer, 2016"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Monograph covering 1D DFFs and vector-packing multidimensional DFFs."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity CLI"
+      models:
+        - "Google Gemini (Antigravity CLI; exact internal build ID not exposed by runtime)"
+      tool_setup: >-
+        Orchestration, prior-art audit, mathematical exploration, Lean 4.36.0
+        proof engineering, and local 8-gate multi-kernel verification harness
+        directed by Anders Houlberg.
+    - method: "agent"
+      framework: "Claude Code CLI"
+      models:
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Isolated zero-prior-context automated pre-submission hostile audits
+        (R1-R8) on read-only staged snapshots run outside this frozen source
+        manifest, including an independent full replay of the 8-gate Lean
+        verification pipeline in R8.
+    - method: "agent"
+      framework: "Codex CLI"
+      models:
+        - "gpt-6.3-astra"
+      tool_setup: >-
+        Independent cross-family zero-prior-context automated pre-submission
+        hostile audits (reasoning effort xhigh, read-only sandbox, R1-R2) on
+        read-only staged snapshots outside this frozen source manifest.
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg (ORCID
+    0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab, Copenhagen). All
+    9 production Lean files (NonSep3DDFF.lean, 7 submodules under
+    NonSep3DDFF/, and Solution.lean) compile cleanly on Lean 4.36.0 and
+    Mathlib v4.36.0 with zero sorry, zero native_decide/Float/axiom/admit/
+    implemented_by/extern/unsafe/opaque/skipKernelTC, and standard axioms
+    [propext, Classical.choice, Quot.sound] only.
+
+status:
+  scope: >-
+    Proves all eight target theorems in namespace NonSep3DDFF certifying the
+    three-tier hierarchy inclusions (dk7_hierarchy_inclusions), superadditive
+    strict-threshold discretization transfer (dk7_transfer_strict_threshold),
+    strict Tier-1 vs. Tier-2 separation via F_face and F_face24
+    (dk7_tier1_strict_sep_face, dk7_tier1_strict_sep_face24), general
+    asymmetric lifting-operator validity and S_3-symmetry
+    (dk7_general_lifting_operator_valid, dk7_symmetric_lifting_operator_s3),
+    and strict Tier-2 vs. Tier-3 separation of Fstar on Istar (5/4, OPT = 3)
+    and Istar712 (11/8, OPT = 17) against all conv(Sep_1D), all
+    CubeMeasure-induced DFFs, and all Borel sub-probability measures mu on
+    R^3 with mu(R^3) <= 1 (dk7_tier2_strict_sep_Istar,
+    dk7_tier2_strict_gap_11_8_Istar712). The only sorry stubs are the eight
+    challenge declarations in Challenge.lean. The companion 900-instance
+    empirical MPV benchmark and paper-only Proposition 8.1 are outside this
+    Lean formalization and are distributed separately in the release
+    verification archive.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "NonSep3DDFF.dk7_hierarchy_inclusions"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "NonSep3DDFF.dk7_transfer_strict_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "NonSep3DDFF.dk7_tier1_strict_sep_face"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "NonSep3DDFF.dk7_tier1_strict_sep_face24"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "NonSep3DDFF.dk7_general_lifting_operator_valid"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "NonSep3DDFF.dk7_symmetric_lifting_operator_s3"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "NonSep3DDFF.dk7_tier2_strict_sep_Istar"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "NonSep3DDFF.dk7_tier2_strict_gap_11_8_Istar712"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All shared definitions in NonSep3DDFF/Spec.lean match Challenge.lean
+    verbatim (only the module doc-comment and the eight challenge theorem
+    stubs differ), verified by lake comparator. Modeling choices made
+    explicit in Challenge.lean: (1) placed boxes have strictly positive
+    dimensions (0 < w, h, d) inside [0, 1]^3 with pairwise open-box
+    separation (Sep); (2) IntPlaced.InGrid permits degenerate zero-width
+    integer-grid boxes when phiStrict M rounds coordinates w <= 1/M to 0;
+    (3) IsConvCombSep ranges over finite convex combinations of guarded
+    separable 1D-product DFFs (prodDFF), PointMeasure requires nonnegative
+    weights totaling <= 1, and Borel-measure theorems explicitly require
+    mu Set.univ <= 1; (4) PhiGuarded s1 s2 s3 u1 u2 u3 is a general valid
+    3D-DFF lifting operator that is not Tier-2-induced in general (for
+    degenerate parameters such as u_k = 0 it reduces to a separable/zero
+    function), while strict Tier-3 separation is proved specifically for
+    Fstar = PhiGuarded (1/3) (1/3) (1/3) uThird uThird uThird on Istar and
+    Istar712; and (5) empirical 900-instance MPV benchmarks and paper-only
+    Proposition 8.1 are outside the Lean formalization.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6 (Claude Code CLI zero-prior-context automated pre-submission audits R1-R8; not external human peer review)"
+    - "gpt-6.3-astra (Codex CLI xhigh cross-family zero-prior-context automated pre-submission audits R1-R2; not external human peer review)"
+  notes: >-
+    No external human peer review of the mathematics was completed prior to
+    submission. Anders Houlberg directed the project, supervised the workflow,
+    inspected theorem statements, provenance metadata, and release artifacts,
+    and approved publication. Pre-submission verification on the identical
+    frozen Lean files consisted of: (1) a local clean-build 8-gate Lean 4.36.0
+    multi-kernel verification suite run outside this repository root
+    (lake --wfail build, static hygiene scan, #print axioms, negative control
+    rejecting sorryAx on all 8 Challenge declarations, isolated Challenge
+    compile + leanexport, leanchecker --fresh replay, nanoda_bin accepting
+    20,444 declarations, con-ron --verified accepting 19,177 declarations, and
+    local unsandboxed macOS lake comparator diagnostic); and (2) cross-family
+    zero-prior-context automated hostile audits by claude-opus-5-6 (R8 final
+    sign-off with full independent Lean replay yielding byte-identical export
+    hashes; 0 BLOCKER, 0 MAJOR) and gpt-6.3-astra (xhigh, R2 final sign-off;
+    0 BLOCKER, 0 MAJOR). This v1.0.0 release preserves all 10 Lean source files,
+    comparator.json, lakefile.toml, lake-manifest.json, lean-toolchain, and
+    LICENSE 100% SHA-256 byte-identical to audited RC1. Palomar's own Linux
+    x86_64 bubblewrap mechanical verification and automated editorial review
+    run separately during submission verification.
+
+alignment:
+  namespace: "NonSep3DDFF"
+  statements:
+    - source: "Hierarchy inclusions conv(Sep_1D) <= Meas_3D <= DFF_3D and Borel sub-probability measure inclusion (mu(R^3) <= 1)"
+      lean: "NonSep3DDFF.dk7_hierarchy_inclusions"
+      module: "Solution"
+      status: "proved"
+    - source: "Superadditive strict-threshold discretization transfer phiStrict M from [0,1]^3 to {0, ..., M-1}^3"
+      lean: "NonSep3DDFF.dk7_transfer_strict_threshold"
+      module: "Solution"
+      status: "proved"
+    - source: "Tier 1 < Tier 2 strict separation via S_3-symmetric 6-point measure F_face (ratio 9/8 on I_face; integer gap 5 vs. 4 on 27-item I_face_27)"
+      lean: "NonSep3DDFF.dk7_tier1_strict_sep_face"
+      module: "Solution"
+      status: "proved"
+    - source: "Tier 1 < Tier 2 strict separation via S_3-symmetric 24-point measure F_face24 (ratio 32/27 on I_24)"
+      lean: "NonSep3DDFF.dk7_tier1_strict_sep_face24"
+      module: "Solution"
+      status: "proved"
+    - source: "Validity of general real-valued asymmetric non-voxel lifting operator PhiGuarded s1 s2 s3 u1 u2 u3 for s_k in (0, 1/2] and arbitrary 1D DFFs"
+      lean: "NonSep3DDFF.dk7_general_lifting_operator_valid"
+      module: "Solution"
+      status: "proved"
+    - source: "Unconditional S_3-symmetry of PhiGuarded s s s u u u"
+      lean: "NonSep3DDFF.dk7_symmetric_lifting_operator_s3"
+      module: "Solution"
+      status: "proved"
+    - source: "Tier 2 < Tier 3 strict separation of Fstar on 5-item Istar (5/2 vs. <= 2, ratio 5/4, exact OPT = 3 matched by explicit 3-bin packing)"
+      lean: "NonSep3DDFF.dk7_tier2_strict_sep_Istar"
+      module: "Solution"
+      status: "proved"
+    - source: "Tier 2 < Tier 3 strict separation of Fstar on 33-item Istar712 (33/2 vs. <= 12, exact ratio 11/8, OPT = 17 matched by explicit 17-bin packing)"
+      lean: "NonSep3DDFF.dk7_tier2_strict_gap_11_8_Istar712"
+      module: "Solution"
+      status: "proved"
