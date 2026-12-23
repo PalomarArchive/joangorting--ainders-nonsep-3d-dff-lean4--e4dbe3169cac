@@ -5,39 +5,54 @@ project:
   name: "A Machine-Checked Three-Tier Hierarchy of Non-Separable 3D Geometric Dual Feasible Functions"
   description: >-
     Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
-    Houlberg proving both inclusions and instance-wise strict separations of a
-    three-tier hierarchy of real-valued 3D geometric Dual Feasible Functions
-    (3D-DFFs) over [0,1]^3, conv(Sep_1D) ⊊ Meas_3D ⊊ DFF_3D, valid for both
-    fixed-orientation and 90-degree-rotatable 3D Orthogonal Bin Packing
-    (3D-OBP). Specifically, the formalization proves eight theorems in
-    namespace NonSep3DDFF: (1) dk7_hierarchy_inclusions: via an explicit 1D
-    greedy interval-peeling theorem applied coordinate-wise
-    (CubeMeasure.ofProdDFF), every finite convex combination of guarded
-    separable 1D-product DFFs is CubeMeasure-induced, every
-    CubeMeasure-induced function is a valid 3D-DFF, and every Borel
-    sub-probability measure mu on R^3 with mu(R^3) <= 1 induces a CubeMeasure;
+    Houlberg (Ainders Math Lab) proving both inclusions and instance-wise
+    strict separations of a three-tier hierarchy of real-valued 3D geometric
+    Dual Feasible Functions (3D-DFFs) over [0,1]^3,
+    conv(Sep_1D) ⊊ Meas_3D ⊊ DFF_3D. The general validity predicate
+    Valid3DDFF and the general asymmetric lifting theorem
+    (dk7_general_lifting_operator_valid) establish fixed-orientation validity
+    by bounding scores evaluated on box dimensions as placed inside [0,1]^3,
+    while 90-degree-rotatable bin-packing lower bounds and separations follow
+    from S_3-symmetry (IsS3Sym) proved explicitly for the symmetric witnesses
+    (F_face, F_face24, Fstar, and symmetric PhiGuarded s s s u u u).
+    Specifically, the formalization proves eight theorems in namespace
+    NonSep3DDFF: (1) dk7_hierarchy_inclusions: via an explicit 1D greedy
+    interval-peeling theorem applied coordinate-wise (CubeMeasure.ofProdDFF),
+    every finite convex combination of guarded separable 1D-product DFFs is
+    CubeMeasure-induced, every CubeMeasure-induced function is a valid
+    fixed-orientation 3D-DFF, and every nonnegative box-dimension function
+    dominated at every admissible placement p in [0,1]^3 by the Borel
+    open-box mass (mu (OpenBoxSet p)).toReal of a Borel measure mu on R^3
+    with mu(R^3) <= 1 (IsBorelMeasureInducedBy F mu) is CubeMeasure-induced;
     (2) dk7_transfer_strict_threshold: a superadditive continuous-to-discrete
-    rounding transfer theorem instantiated with phiStrict M w = max(0, ceil(M*w) - 1)
-    from [0,1]^3 to {0, ..., M-1}^3; (3) dk7_tier1_strict_sep_face and
-    (4) dk7_tier1_strict_sep_face24: S_3-symmetric discrete point-measure
-    witnesses F_face (6-point octahedron measure O6, ratio 9/8 on I_face and
-    integer bin gap 5 vs. 4 on 27-item I_face_27) and F_face24 (24-point
-    measure O24, ratio 32/27 on I_24), where PointMeasure requires nonnegative
-    weights summing to <= 1; (5) dk7_general_lifting_operator_valid and
-    (6) dk7_symmetric_lifting_operator_s3: validity of the general real-valued
-    asymmetric lifting operator PhiGuarded s1 s2 s3 u1 u2 u3 for arbitrary
-    thresholds s_k in (0, 1/2] and arbitrary 1D DFFs u1, u2, u3 (without
-    monotonicity assumptions), plus unconditional S_3-symmetry when
-    s1 = s2 = s3 and u1 = u2 = u3; and (7) dk7_tier2_strict_sep_Istar and
-    (8) dk7_tier2_strict_gap_11_8_Istar712: strict Tier-3 separation of the
-    canonical S_3-symmetric instantiation Fstar = PhiGuarded (1/3) (1/3) (1/3)
-    uThird uThird uThird achieving 5/2 vs. <= 2 (ratio 5/4, OPT = 3 matched by
-    an explicit 3-bin packing) on 5-item Istar and 33/2 vs. <= 12 (exact ratio
-    11/8, OPT = 17 matched by an explicit 17-bin packing) on 33-item Istar712
-    against all conv(Sep_1D), all CubeMeasure-induced DFFs, and all Borel
-    sub-probability measures mu on R^3 with mu(R^3) <= 1, proved via an
-    explicit 14-box fractional packing certificate. Zero sorry in Solution,
-    zero native_decide/Float/axiom/unsafe/partial/extern, and standard axioms
+    rounding transfer theorem instantiated with
+    phiStrict M w = max(0, ceil(M*w) - 1) from [0,1]^3 to {0, ..., M-1}^3;
+    (3) dk7_tier1_strict_sep_face and (4) dk7_tier1_strict_sep_face24:
+    S_3-symmetric discrete point-measure witnesses F_face (6-point octahedron
+    measure O6, ratio 9/8 on I_face and integer bin gap 5 vs. 4 with >= 5
+    rotatable bins on 27-item I_face_27) and F_face24 (24-point measure O24,
+    ratio 32/27 on I_24), where PointMeasure requires nonnegative weights
+    summing to <= 1; (5) dk7_general_lifting_operator_valid and
+    (6) dk7_symmetric_lifting_operator_s3: fixed-orientation validity of the
+    general real-valued asymmetric lifting operator
+    PhiGuarded s1 s2 s3 u1 u2 u3 for arbitrary thresholds s_k in (0, 1/2] and
+    arbitrary 1D DFFs u1, u2, u3 (without monotonicity assumptions), plus
+    unconditional S_3-symmetry when s1 = s2 = s3 and u1 = u2 = u3; and
+    (7) dk7_tier2_strict_sep_Istar and (8) dk7_tier2_strict_gap_11_8_Istar712:
+    strict Tier-3 separation of the canonical S_3-symmetric witness
+    Fstar = PhiGuarded (1/3) (1/3) (1/3) uThird uThird uThird, scoring 5/2 on
+    5-item Istar (certifying OPT_fix = OPT_rot = 3, matched by an explicit
+    3-bin fixed packing) and 33/2 on 33-item Istar712 (certifying OPT_rot >= 17,
+    matched by an explicit 17-bin fixed packing), whereas every finite convex
+    combination in conv(Sep_1D) and every nonnegative box-dimension function
+    F : Box -> R satisfying the all-placements domination condition
+    F p.box <= M.measureBox p for some CubeMeasure M (IsMeasureInducedBy F M)
+    or F p.box <= (mu (OpenBoxSet p)).toReal for every admissible placement p
+    under a Borel measure mu on R^3 with mu(R^3) <= 1
+    (IsBorelMeasureInducedBy F mu) sums to at most 2 on Istar (ratio 5/4) and
+    at most 12 on Istar712 (exact ratio 11/8), proved via an explicit 14-box
+    fractional packing certificate. Zero sorry in Solution, zero
+    native_decide/Float/axiom/unsafe/partial/extern, and standard axioms
     [propext, Classical.choice, Quot.sound] only.
   authors:
     - "Anders Houlberg"
@@ -172,22 +187,38 @@ automation:
 
 status:
   scope: >-
-    Proves all eight target theorems in namespace NonSep3DDFF certifying the
-    three-tier hierarchy inclusions (dk7_hierarchy_inclusions), superadditive
-    strict-threshold discretization transfer (dk7_transfer_strict_threshold),
-    strict Tier-1 vs. Tier-2 separation via F_face and F_face24
-    (dk7_tier1_strict_sep_face, dk7_tier1_strict_sep_face24), general
-    asymmetric lifting-operator validity and S_3-symmetry
-    (dk7_general_lifting_operator_valid, dk7_symmetric_lifting_operator_s3),
-    and strict Tier-2 vs. Tier-3 separation of Fstar on Istar (5/4, OPT = 3)
-    and Istar712 (11/8, OPT = 17) against all conv(Sep_1D), all
-    CubeMeasure-induced DFFs, and all Borel sub-probability measures mu on
-    R^3 with mu(R^3) <= 1 (dk7_tier2_strict_sep_Istar,
-    dk7_tier2_strict_gap_11_8_Istar712). The only sorry stubs are the eight
-    challenge declarations in Challenge.lean. The companion 900-instance
-    empirical MPV benchmark and paper-only Proposition 8.1 are outside this
-    Lean formalization and are distributed separately in the release
-    verification archive.
+    Proves all eight target theorems in namespace NonSep3DDFF:
+    (1) fixed-orientation hierarchy inclusions conv(Sep_1D) <= Meas_3D <= DFF_3D
+    and CubeMeasure inclusion for every nonnegative box-dimension function
+    dominated at every admissible placement by a Borel measure mu on R^3 with
+    mu(R^3) <= 1 (dk7_hierarchy_inclusions);
+    (2) superadditive strict-threshold discretization transfer
+    (dk7_transfer_strict_threshold);
+    (3) strict Tier-1 vs. Tier-2 separation via the S_3-symmetric witnesses
+    F_face (ratio 9/8 on I_face; >= 5 rotatable bins vs. <= 4 for conv(Sep_1D)
+    on 27-item I_face_27) and F_face24 (ratio 32/27 on I_24)
+    (dk7_tier1_strict_sep_face, dk7_tier1_strict_sep_face24);
+    (4) fixed-orientation validity of the general asymmetric lifting operator
+    PhiGuarded s1 s2 s3 u1 u2 u3 evaluated on placed dimensions
+    (dk7_general_lifting_operator_valid) and unconditional S_3-symmetry of
+    symmetric lifts PhiGuarded s s s u u u
+    (dk7_symmetric_lifting_operator_s3), which extends validity to
+    90-degree-rotatable packings for symmetric witnesses; and
+    (5) strict Tier-2 vs. Tier-3 separation of the S_3-symmetric witness Fstar
+    on 5-item Istar (5/2, certifying OPT_fix = OPT_rot = 3, vs. <= 2) and
+    33-item Istar712 (33/2, certifying OPT_rot >= 17 and matching an explicit
+    17-bin fixed packing, vs. <= 12, exact ratio 11/8), where the upper bounds
+    2 and 12 hold for every finite convex combination in conv(Sep_1D) and for
+    the sum of every nonnegative box-dimension function F : Box -> R bounded
+    at every admissible placement p in [0,1]^3 by M.measureBox p for some
+    CubeMeasure M (IsMeasureInducedBy F M) or by the Borel open-box mass
+    (mu (OpenBoxSet p)).toReal for a Borel measure mu on R^3 with
+    mu(R^3) <= 1 (IsBorelMeasureInducedBy F mu)
+    (dk7_tier2_strict_sep_Istar, dk7_tier2_strict_gap_11_8_Istar712).
+    The only sorry stubs are the eight challenge declarations in
+    Challenge.lean. The companion 900-instance empirical MPV benchmark and
+    paper-only Proposition 8.1 are outside this Lean formalization and are
+    distributed separately in the release verification archive.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -267,18 +298,29 @@ fidelity:
     stubs differ), verified by lake comparator. Modeling choices made
     explicit in Challenge.lean: (1) placed boxes have strictly positive
     dimensions (0 < w, h, d) inside [0, 1]^3 with pairwise open-box
-    separation (Sep); (2) IntPlaced.InGrid permits degenerate zero-width
-    integer-grid boxes when phiStrict M rounds coordinates w <= 1/M to 0;
+    separation (Sep); Valid3DDFF bounds scores evaluated on box dimensions as
+    placed (fixed-orientation validity), while 90-degree-rotatable bin-packing
+    lower bounds require S_3-symmetry (IsS3Sym), which is proved explicitly
+    for F_face, F_face24, Fstar, and symmetric lifts PhiGuarded s s s u u u;
+    (2) IntPlaced.InGrid permits degenerate zero-width integer-grid boxes when
+    phiStrict M rounds coordinates w <= 1/M to 0;
     (3) IsConvCombSep ranges over finite convex combinations of guarded
     separable 1D-product DFFs (prodDFF), PointMeasure requires nonnegative
-    weights totaling <= 1, and Borel-measure theorems explicitly require
-    mu Set.univ <= 1; (4) PhiGuarded s1 s2 s3 u1 u2 u3 is a general valid
-    3D-DFF lifting operator that is not Tier-2-induced in general (for
-    degenerate parameters such as u_k = 0 it reduces to a separable/zero
-    function), while strict Tier-3 separation is proved specifically for
-    Fstar = PhiGuarded (1/3) (1/3) (1/3) uThird uThird uThird on Istar and
-    Istar712; and (5) empirical 900-instance MPV benchmarks and paper-only
-    Proposition 8.1 are outside the Lean formalization.
+    weights totaling <= 1, and IsBorelMeasureInducedBy F mu (with
+    mu Set.univ <= 1) constrains nonnegative functions F : Box -> R depending
+    only on box dimensions and bounded above by (mu (OpenBoxSet p)).toReal at
+    every admissible placement p in [0, 1]^3 (likewise IsMeasureInducedBy F M
+    requires F p.box <= M.measureBox p at every admissible placement p);
+    (4) PhiGuarded s1 s2 s3 u1 u2 u3 is a general valid fixed-orientation
+    3D-DFF lifting operator that is not Tier-2-induced in general; when all
+    three lifting inputs vanish (u1 = u2 = u3 = 0), PhiGuarded reduces to the
+    separable product of the three threshold indicators
+    1_{1 - s1 < w} * 1_{1 - s2 < h} * 1_{1 - s3 < d} (which still scores 1 on
+    boxes exceeding (1 - s1, 1 - s2, 1 - s3), including the unit cube), while
+    strict Tier-3 separation is proved specifically for the S_3-symmetric
+    witness Fstar = PhiGuarded (1/3) (1/3) (1/3) uThird uThird uThird on
+    Istar and Istar712; and (5) empirical 900-instance MPV benchmarks and
+    paper-only Proposition 8.1 are outside the Lean formalization.
 
 review:
   status: "agent-reviewed"
@@ -300,16 +342,20 @@ review:
     zero-prior-context automated hostile audits by claude-opus-5-6 (R8 final
     sign-off with full independent Lean replay yielding byte-identical export
     hashes; 0 BLOCKER, 0 MAJOR) and gpt-6.3-astra (xhigh, R2 final sign-off;
-    0 BLOCKER, 0 MAJOR). This v1.0.0 release preserves all 10 Lean source files,
-    comparator.json, lakefile.toml, lake-manifest.json, lean-toolchain, and
-    LICENSE 100% SHA-256 byte-identical to audited RC1. Palomar's own Linux
+    0 BLOCKER, 0 MAJOR). This v1.0.1 release refines metadata and README
+    precision only (distinguishing fixed-orientation validity from S_3-symmetric
+    rotatable bounds, stating the all-placements domination condition for
+    CubeMeasure and Borel-measure bounds, and clarifying the all-zero lifting
+    special case), while preserving all 10 Lean source files, comparator.json,
+    lakefile.toml, lake-manifest.json, lean-toolchain, and LICENSE 100%
+    SHA-256 byte-identical to audited RC1 and v1.0.0. Palomar's own Linux
     x86_64 bubblewrap mechanical verification and automated editorial review
     run separately during submission verification.
 
 alignment:
   namespace: "NonSep3DDFF"
   statements:
-    - source: "Hierarchy inclusions conv(Sep_1D) <= Meas_3D <= DFF_3D and Borel sub-probability measure inclusion (mu(R^3) <= 1)"
+    - source: "Fixed-orientation hierarchy inclusions conv(Sep_1D) <= Meas_3D <= DFF_3D and CubeMeasure inclusion for nonnegative box-dimension functions dominated at every admissible placement by a Borel measure mu on R^3 with mu(R^3) <= 1"
       lean: "NonSep3DDFF.dk7_hierarchy_inclusions"
       module: "Solution"
       status: "proved"
@@ -317,27 +363,27 @@ alignment:
       lean: "NonSep3DDFF.dk7_transfer_strict_threshold"
       module: "Solution"
       status: "proved"
-    - source: "Tier 1 < Tier 2 strict separation via S_3-symmetric 6-point measure F_face (ratio 9/8 on I_face; integer gap 5 vs. 4 on 27-item I_face_27)"
+    - source: "Tier 1 < Tier 2 strict separation via S_3-symmetric 6-point measure witness F_face (ratio 9/8 on I_face; integer gap >= 5 rotatable bins vs. <= 4 for conv(Sep_1D) on 27-item I_face_27)"
       lean: "NonSep3DDFF.dk7_tier1_strict_sep_face"
       module: "Solution"
       status: "proved"
-    - source: "Tier 1 < Tier 2 strict separation via S_3-symmetric 24-point measure F_face24 (ratio 32/27 on I_24)"
+    - source: "Tier 1 < Tier 2 strict separation via S_3-symmetric 24-point measure witness F_face24 (ratio 32/27 on I_24)"
       lean: "NonSep3DDFF.dk7_tier1_strict_sep_face24"
       module: "Solution"
       status: "proved"
-    - source: "Validity of general real-valued asymmetric non-voxel lifting operator PhiGuarded s1 s2 s3 u1 u2 u3 for s_k in (0, 1/2] and arbitrary 1D DFFs"
+    - source: "Fixed-orientation validity of general real-valued asymmetric lifting operator PhiGuarded s1 s2 s3 u1 u2 u3 evaluated on placed dimensions for s_k in (0, 1/2] and arbitrary 1D DFFs"
       lean: "NonSep3DDFF.dk7_general_lifting_operator_valid"
       module: "Solution"
       status: "proved"
-    - source: "Unconditional S_3-symmetry of PhiGuarded s s s u u u"
+    - source: "Unconditional S_3-symmetry of symmetric lifts PhiGuarded s s s u u u (enabling 90-degree-rotatable bin-packing bounds)"
       lean: "NonSep3DDFF.dk7_symmetric_lifting_operator_s3"
       module: "Solution"
       status: "proved"
-    - source: "Tier 2 < Tier 3 strict separation of Fstar on 5-item Istar (5/2 vs. <= 2, ratio 5/4, exact OPT = 3 matched by explicit 3-bin packing)"
+    - source: "Tier 2 < Tier 3 strict separation of S_3-symmetric witness Fstar on 5-item Istar (5/2, OPT_fix = OPT_rot = 3 matched by explicit 3-bin packing, vs. <= 2 for all conv(Sep_1D) and all nonnegative box-dimension functions dominated at every admissible placement by a CubeMeasure or Borel measure mu with mu(R^3) <= 1)"
       lean: "NonSep3DDFF.dk7_tier2_strict_sep_Istar"
       module: "Solution"
       status: "proved"
-    - source: "Tier 2 < Tier 3 strict separation of Fstar on 33-item Istar712 (33/2 vs. <= 12, exact ratio 11/8, OPT = 17 matched by explicit 17-bin packing)"
+    - source: "Tier 2 < Tier 3 strict separation of S_3-symmetric witness Fstar on 33-item Istar712 (33/2, OPT_rot >= 17 matched by explicit 17-bin packing, vs. <= 12 for all conv(Sep_1D) and all nonnegative box-dimension functions dominated at every admissible placement by a CubeMeasure or Borel measure mu with mu(R^3) <= 1; exact ratio 11/8)"
       lean: "NonSep3DDFF.dk7_tier2_strict_gap_11_8_Istar712"
       module: "Solution"
       status: "proved"
